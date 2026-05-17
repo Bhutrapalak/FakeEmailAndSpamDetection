@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hybrid Fake Email & Spam Detector</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #2b5876, #4e4376);
+            color: white;
+            padding: 40px;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 16px;
+            width: 60%;
+            margin: auto;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+        textarea {
+            width: 100%;
+            height: 160px;
+            border-radius: 10px;
+            padding: 12px;
+            border: none;
+            resize: none;
+            font-size: 16px;
+        }
+        button {
+            padding: 12px;
+            width: 200px;
+            border-radius: 10px;
+            border: none;
+            background: #00e5ff;
+            color: black;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #00c6ff;
+        }
+        .output {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .spam {
+            background: #ff4d4d;
+            color: white;
+        }
+        .ham {
+            background: #4dff88;
+            color: black;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Hybrid Fake Email & Spam Detection (NB + SVM)</h2>
+
+        <form method="POST" action="/">
+            <textarea name="email" placeholder="Enter email text here...">{{ email }}</textarea><br><br>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+        <div class="output {% if 'SPAM' in prediction %}spam{% else %}ham{% endif %}">
+            Prediction: {{ prediction }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
